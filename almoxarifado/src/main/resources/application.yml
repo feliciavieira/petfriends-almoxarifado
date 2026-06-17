@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: petfriends-almoxarifado
+  datasource:
+    url: jdbc:h2:mem:almoxarifadodb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  cloud:
+    function:
+      definition: receberPedidoCriado
+    stream:
+      bindings:
+        receberPedidoCriado-in-0:
+          destination: petfriends.pedidos.events
+          group: almoxarifado-group
